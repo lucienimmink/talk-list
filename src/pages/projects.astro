@@ -1,0 +1,20 @@
+---
+import { getCollection } from "astro:content";
+import Brand from "../components/Brand.astro";
+import Project from "../components/Project.astro";
+import Layout from "../layouts/Layout.astro";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout
+  title="Projects"
+  documentTitle="Projects by Lucien Immink - open-source web apps"
+  description="Open-source projects by Lucien Immink: JSMusicDB and node-mp3stream for your own music collection, the Open Video player and a Nightscout dashboard."
+>
+  <h1>Personal projects by <Brand /></h1>
+  <p class="dim-label">Open-source apps I build in my spare time, all on GitHub.</p>
+  <ul class="card-list" role="list">
+    {projects.map(({ data }) => <li><Project {...data} /></li>)}
+  </ul>
+</Layout>

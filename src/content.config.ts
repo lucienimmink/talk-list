@@ -26,4 +26,24 @@ const sessions = defineCollection({
 	}),
 });
 
-export const collections = { talks, sessions };
+const projects = defineCollection({
+	loader: file("src/data/projects.json"),
+	schema: ({ image }) =>
+		z.object({
+			order: z.number(),
+			name: z.string(),
+			icon: z.string(),
+			emoji: z.string(),
+			description: z.string(),
+			tags: z.array(z.string()),
+			website: z.string().url().optional(),
+			source: z.string().url(),
+			screenshot: z.object({
+				light: image(),
+				dark: image(),
+				alt: z.string(),
+			}),
+		}),
+});
+
+export const collections = { talks, sessions, projects };

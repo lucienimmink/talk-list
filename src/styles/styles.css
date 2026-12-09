@@ -205,6 +205,11 @@ ul {
       background-color: color-mix(in srgb, currentColor 16%, transparent);
     }
   }
+  /* libadwaita .pill button: rounded, with icon and text */
+  &.pill-button {
+    border-radius: 9999px;
+    padding: 5px 16px;
+  }
   &.circular {
     border-radius: 9999px;
     padding: 5px;
@@ -277,6 +282,18 @@ ul {
 }
 .icon-weather-clear {
   --icon: url("../assets/icons/weather-clear-symbolic.svg");
+}
+.icon-network-server {
+  --icon: url("../assets/icons/network-server-symbolic.svg");
+}
+.icon-video-x-generic {
+  --icon: url("../assets/icons/video-x-generic-symbolic.svg");
+}
+.icon-power-profile-performance {
+  --icon: url("../assets/icons/power-profile-performance-symbolic.svg");
+}
+.icon-applications-engineering {
+  --icon: url("../assets/icons/applications-engineering-symbolic.svg");
 }
 .icon-website {
   --icon: url("../assets/website.svg");
@@ -366,8 +383,20 @@ ul {
     min-width: 0;
   }
   > aside {
-    /* not sticky: the bio is taller than most viewports, its end would be unreachable */
+    /* sticky below the header bar; when the bio is taller than the window it scrolls
+       on its own, so its end stays reachable */
     flex: 0 0 clamp(240px, 25%, 320px);
+    position: sticky;
+    top: calc(var(--headerbar-height) + var(--spacing) * 2);
+    max-height: calc(100dvh - var(--headerbar-height) - var(--spacing) * 4);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, currentColor 30%, transparent) transparent;
+    /* room for the card's shadow and the focus ring inside the scroll box */
+    padding: 4px;
+    margin: -4px;
+    border-radius: calc(var(--radius-card) + 4px);
   }
 }
 .card-list {
@@ -389,8 +418,11 @@ ul {
   .page {
     flex-direction: column;
     > aside {
+      position: static;
       flex-basis: auto;
       width: 100%;
+      max-height: none;
+      overflow: visible;
     }
   }
 }

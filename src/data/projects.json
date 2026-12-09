@@ -1,0 +1,65 @@
+[
+    {
+        "id": "jsmusicdb",
+        "order": 1,
+        "name": "JSMusicDB",
+        "icon": "audio-x-generic",
+        "emoji": "🎼",
+        "description": "A music player for your own music collection that runs in the browser. There's nothing to install: sign in and hit play.\n\nBrowse your library by artist, album or year, play your playlists and scrobble to Last.fm and ListenBrainz. You can install it as an app on your computer or phone. It uses the web platform directly instead of a large framework, so the app starts with about 57 KB of code.",
+        "tags": ["Lit", "TypeScript", "PWA"],
+        "website": "https://www.jsmusicdb.com",
+        "source": "https://github.com/lucienimmink/JSMusicDB",
+        "screenshot": {
+            "light": "../assets/projects/jsmusicdb-light.webp",
+            "dark": "../assets/projects/jsmusicdb-dark.webp",
+            "alt": "The JSMusicDB home screen with recently listened tracks, recently added albums and the player bar"
+        }
+    },
+    {
+        "id": "node-mp3stream",
+        "order": 2,
+        "name": "node-mp3stream",
+        "icon": "network-server",
+        "emoji": "🖥️",
+        "description": "The music server behind JSMusicDB. It scans your music folder, keeps a database of your library and streams your tracks to JSMusicDB through a secure API.\n\nRun it with Node.js or as a Docker container, on your own server or NAS. It has no screen of its own: you connect to it from JSMusicDB's sign-in screen, shown here.",
+        "tags": ["Node.js", "TypeScript", "Hono", "Docker"],
+        "source": "https://github.com/lucienimmink/node-mp3stream",
+        "screenshot": {
+            "light": "../assets/projects/node-mp3stream-light.webp",
+            "dark": "../assets/projects/node-mp3stream-dark.webp",
+            "alt": "JSMusicDB's sign-in screen for a node-mp3stream server, with username, password and server address"
+        }
+    },
+    {
+        "id": "open-video",
+        "order": 3,
+        "name": "Open Video",
+        "icon": "video-x-generic",
+        "emoji": "🎬",
+        "description": "Play videos from your computer in the browser. Drop a video or a whole folder into the window and it plays, with a playlist, subtitles and resume where you left off.\n\nIt's an installable web app that shows what Project Fugu APIs can do: opening files from your operating system, media keys, picture-in-picture, fullscreen on another screen and picking the audio output. Formats the browser can't play itself, such as HEVC video and Dolby Digital audio, are decoded with WebCodecs and WebAssembly.",
+        "tags": ["PWA", "Project Fugu", "WebCodecs"],
+        "website": "https://play-video-app.netlify.app/",
+        "source": "https://github.com/lucienimmink/open-video",
+        "screenshot": {
+            "light": "../assets/projects/open-video-light.png",
+            "dark": "../assets/projects/open-video-dark.png",
+            "alt": "The Open Video start screen with buttons to open a video or folder, a playlist to continue and recently played videos"
+        }
+    },
+    {
+        "id": "nightscout-companion",
+        "order": 4,
+        "name": "Nightscout Companion",
+        "icon": "power-profile-performance",
+        "emoji": "📈",
+        "description": "A modern, read-only dashboard for an existing Nightscout site, for people who track their glucose with a CGM. It shows your current glucose, your time in range and charts with carbs and insulin, and it updates live.\n\nYour Nightscout credentials stay on the server, encrypted, and the whole app ships as one Docker image. It's a convenience view, not a medical device: don't base treatment decisions on it.",
+        "tags": ["Lit", "TypeScript", "Fastify", "Docker"],
+        "website": "https://www.arielext.org:6443/",
+        "source": "https://github.com/lucienimmink/nightscout-companion",
+        "screenshot": {
+            "light": "../assets/projects/nightscout-companion-light.png",
+            "dark": "../assets/projects/nightscout-companion-dark.png",
+            "alt": "The Nightscout Companion dashboard with the current glucose, time in range and a 24-hour glucose chart"
+        }
+    }
+]

@@ -33,12 +33,20 @@ const options = [
 <script is:inline>
   (() => {
     const switcher = document.currentScript.previousElementSibling;
+    // <picture> sources can't see CSS color-scheme: point dark-only sources at the chosen theme
+    const media = { system: "(prefers-color-scheme: dark)", light: "not all", dark: "all" };
+    const syncPictures = () => {
+      const theme = switcher.querySelector("input:checked")?.value ?? "system";
+      for (const source of document.querySelectorAll('source[data-scheme="dark"]')) source.media = media[theme];
+    };
     try {
       const saved = localStorage.getItem("theme");
       const input = saved && switcher.querySelector(`input[value="${saved}"]`);
       if (input) input.checked = true;
     } catch {}
+    document.addEventListener("DOMContentLoaded", syncPictures);
     switcher.addEventListener("change", (event) => {
+      syncPictures();
       try {
         localStorage.setItem("theme", event.target.value);
       } catch {}

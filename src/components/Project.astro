@@ -1,0 +1,102 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getImage } from "astro:assets";
+import Description from "./Description.astro";
+import Icon from "./Icon.astro";
+
+type Props = Omit<CollectionEntry<"projects">["data"], "order">;
+const { name, icon, emoji, description, tags, website, source, screenshot } = Astro.props;
+
+/*
+ * One <picture>, so the browser downloads only one screenshot: the dark one when the
+ * colour scheme is dark. The theme switcher's script retargets the
+ * data-scheme="dark" source when light or dark is picked manually.
+ */
+const widths = [480, 800, 1200];
+const sizes = "(width < 720px) calc(100vw - 48px), 850px";
+const [dark, light, fallback] = await Promise.all([
+  getImage({ src: screenshot.dark, widths, format: "avif" }),
+  getImage({ src: screenshot.light, widths, format: "avif" }),
+  getImage({ src: screenshot.light, widths, format: "webp" }),
+]);
+---
+
+<article class="card project">
+  <header>
+    <h2 class="title-4"><Icon name={icon} emoji={emoji} /> {name}</h2>
+  </header>
+  <figure class="screenshot">
+    <picture>
+      <source data-scheme="dark" media="(prefers-color-scheme: dark)" type="image/avif" srcset={dark.srcSet.attribute} sizes={sizes} />
+      <source type="image/avif" srcset={light.srcSet.attribute} sizes={sizes} />
+      <img
+        src={fallback.src}
+        srcset={fallback.srcSet.attribute}
+        sizes={sizes}
+        width={screenshot.light.width}
+        height={screenshot.light.height}
+        alt={screenshot.alt}
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+  </figure>
+  <Description text={description} />
+  <footer>
+    <ul class="tags" role="list" aria-label="Built with">
+      {tags.map((tag) => <li class="pill">{tag}</li>)}
+    </ul>
+    <div class="links">
+      {
+        website && (
+          <a href={website} target="_blank" rel="noopener noreferrer" class="button pill-button" title={`${name} website (opens in new tab)`}>
+            <Icon name="website" /> Website
+            <span class="visually-hidden">of {name} (opens in new tab)</span>
+          </a>
+        )
+      }
+      <a href={source} target="_blank" rel="noopener noreferrer" class="button pill-button" title={`${name} source code on GitHub (opens in new tab)`}>
+        <Icon name="utilities-terminal" /> Source code
+        <span class="visually-hidden">of {name} on GitHub (opens in new tab)</span>
+      </a>
+    </div>
+  </footer>
+</article>
+
+<style is:global>
+  .project {
+    > header {
+      padding: var(--spacing) var(--spacing) calc(var(--spacing) * 0.75);
+    }
+    .screenshot {
+      margin: 0;
+      padding: var(--spacing);
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: var(--radius-button);
+        box-shadow: 0 0 0 1px var(--border-color);
+      }
+    }
+    > footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--spacing);
+      padding: var(--spacing);
+      border-block-start: 1px solid var(--border-color);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+  }
+</style>

@@ -1,1 +1,11 @@
-export default new Map();
+
+import __ASTRO_IMAGE_IMPORT_0 from "../assets/projects/jsmusicdb-dark.webp?astroContentImageFlag=&importer=src%2Fdata%2Fprojects.json";
+import __ASTRO_IMAGE_IMPORT_1 from "../assets/projects/jsmusicdb-light.webp?astroContentImageFlag=&importer=src%2Fdata%2Fprojects.json";
+import __ASTRO_IMAGE_IMPORT_2 from "../assets/projects/nightscout-companion-dark.png?astroContentImageFlag=&importer=src%2Fdata%2Fprojects.json";
+import __ASTRO_IMAGE_IMPORT_3 from "../assets/projects/nightscout-companion-light.png?astroContentImageFlag=&importer=src%2Fdata%2Fprojects.json";
+import __ASTRO_IMAGE_IMPORT_4 from "../assets/projects/node-mp3stream-dark.webp?astroContentImageFlag=&importer=src%2Fdata%2Fprojects.json";
+import __ASTRO_IMAGE_IMPORT_5 from "../assets/projects/node-mp3stream-light.webp?astroContentImageFlag=&importer=src%2Fdata%2Fprojects.json";
+import __ASTRO_IMAGE_IMPORT_6 from "../assets/projects/open-video-dark.png?astroContentImageFlag=&importer=src%2Fdata%2Fprojects.json";
+import __ASTRO_IMAGE_IMPORT_7 from "../assets/projects/open-video-light.png?astroContentImageFlag=&importer=src%2Fdata%2Fprojects.json";
+export default new Map([["../assets/projects/jsmusicdb-dark.webp?astroContentImageFlag=&importer=src%2Fdata%2Fprojects.json", __ASTRO_IMAGE_IMPORT_0], ["../assets/projects/jsmusicdb-light.webp?astroContentImageFlag=&importer=src%2Fdata%2Fprojects.json", __ASTRO_IMAGE_IMPORT_1], ["../assets/projects/nightscout-companion-dark.png?astroContentImageFlag=&importer=src%2Fdata%2Fprojects.json", __ASTRO_IMAGE_IMPORT_2], ["../assets/projects/nightscout-companion-light.png?astroContentImageFlag=&importer=src%2Fdata%2Fprojects.json", __ASTRO_IMAGE_IMPORT_3], ["../assets/projects/node-mp3stream-dark.webp?astroContentImageFlag=&importer=src%2Fdata%2Fprojects.json", __ASTRO_IMAGE_IMPORT_4], ["../assets/projects/node-mp3stream-light.webp?astroContentImageFlag=&importer=src%2Fdata%2Fprojects.json", __ASTRO_IMAGE_IMPORT_5], ["../assets/projects/open-video-dark.png?astroContentImageFlag=&importer=src%2Fdata%2Fprojects.json", __ASTRO_IMAGE_IMPORT_6], ["../assets/projects/open-video-light.png?astroContentImageFlag=&importer=src%2Fdata%2Fprojects.json", __ASTRO_IMAGE_IMPORT_7]]);
+		

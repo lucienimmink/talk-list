@@ -11,11 +11,10 @@ const current = Astro.url.pathname.replace(/\/?$/, "/");
 const pages = [
   { href: base, icon: "user-home", emoji: "🏠", label: "Talks" },
   { href: `${base}sessions/`, icon: "x-office-document", emoji: "📃", label: "Sessions" },
+  { href: `${base}projects/`, icon: "applications-engineering", emoji: "🧩", label: "Projects" },
 ];
 const external = [
   { href: "https://www.teamrockstars.nl", icon: "network-workgroup", emoji: "🏢", label: "The place I work for" },
-  { href: "https://www.jsmusicdb.com", icon: "audio-x-generic", emoji: "🎼", label: "My spare-time music streamer" },
-  { href: "https://www.github.com/lucienimmink", icon: "utilities-terminal", emoji: "🧑‍💻", label: "Source-code for all my projects" },
 ];
 ---
 
