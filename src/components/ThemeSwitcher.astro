@@ -1,0 +1,120 @@
+---
+import Icon from "./Icon.astro";
+
+/*
+ * libadwaita-style theme switcher, drawn as an AdwToggleGroup with icons.
+ * Switching is pure CSS: the checked radio sets `color-scheme` on :root via :has().
+ * The tiny inline script only restores and remembers the choice across visits.
+ */
+const options = [
+  { value: "system", icon: "computer", label: "Follow system style" },
+  { value: "light", icon: "weather-clear", label: "Light style" },
+  { value: "dark", icon: "weather-clear-night", label: "Dark style" },
+];
+---
+
+<fieldset class="theme-switcher">
+  <legend class="visually-hidden">Theme</legend>
+  {
+    options.map(({ value, icon, label }) => (
+      <label class="toggle" title={label}>
+        <input
+          type="radio"
+          name="theme"
+          value={value}
+          checked={value === "system"}
+          aria-label={label}
+        />
+        <Icon name={icon} />
+      </label>
+    ))
+  }
+</fieldset>
+<script is:inline>
+  (() => {
+    const switcher = document.currentScript.previousElementSibling;
+    try {
+      const saved = localStorage.getItem("theme");
+      const input = saved && switcher.querySelector(`input[value="${saved}"]`);
+      if (input) input.checked = true;
+    } catch {}
+    switcher.addEventListener("change", (event) => {
+      try {
+        localStorage.setItem("theme", event.target.value);
+      } catch {}
+    });
+  })();
+</script>
+
+<style is:global>
+  :root:has(.theme-switcher input[value="light"]:checked) {
+    color-scheme: light;
+  }
+  :root:has(.theme-switcher input[value="dark"]:checked) {
+    color-scheme: dark;
+  }
+</style>
+
+<style>
+  /* AdwToggleGroup: tinted track, the active toggle is raised */
+  .theme-switcher {
+    display: flex;
+    gap: 3px;
+    margin: 0;
+    padding: 3px;
+    border: none;
+    border-radius: 9px;
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .toggle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 28px;
+    border-radius: var(--radius-button);
+    cursor: pointer;
+    transition:
+      background-color 200ms ease,
+      box-shadow 200ms ease;
+
+    &:hover {
+      background-color: color-mix(in srgb, currentColor 7%, transparent);
+    }
+    &:has(:checked) {
+      background-color: var(--toggle-checked-bg);
+      color: var(--accent-color);
+      box-shadow: 0 1px 3px light-dark(rgb(0 0 6 / 0.2), rgb(0 0 6 / 0.4));
+    }
+    &:has(:focus-visible) {
+      outline: var(--focus-ring);
+      outline-offset: 1px;
+    }
+
+    .icon {
+      margin: 0;
+    }
+    input {
+      appearance: none;
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      border-radius: inherit;
+      cursor: pointer;
+      &:focus-visible {
+        outline: none;
+      }
+    }
+  }
+  .theme-switcher {
+    --toggle-checked-bg: light-dark(#ffffff, rgb(255 255 255 / 0.2));
+  }
+</style>

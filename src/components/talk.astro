@@ -1,6 +1,7 @@
 ---
 import Website from "../assets/website.svg";
 import Youtube from "../assets/youtube.svg";
+import Icon from "./Icon.astro";
 
 const { venue, location, title, date, link, session } = Astro.props.data;
 const formattedDate = new Intl.DateTimeFormat(navigator.languages, {
@@ -10,15 +11,13 @@ const formattedDate = new Intl.DateTimeFormat(navigator.languages, {
 const isDateInFuture = new Date(date) > new Date();
 ---
 
-<article>
+<article class:list={["card", { highlight: isDateInFuture }]}>
   <header>
-    <h1>
-      🎤 {venue}
-    </h1>
-    <span>🌐 {location}</span>
+    <h2 class="title-4"><Icon name="audio-input-microphone" emoji="🎤" /> {venue}</h2>
+    <span class="pill"><Icon name="mark-location" emoji="🌐" /> {location}</span>
   </header>
   <div class="contents">
-    🗣️ {session ? session?.title : title}
+    <span><Icon name="x-office-presentation" emoji="🗣️" /> {session ? session?.title : title}</span>
 
     {
       link && (
@@ -26,17 +25,15 @@ const isDateInFuture = new Date(date) > new Date();
           href={link.url}
           target="_blank"
           rel="noopener noreferrer"
-          class="link"
+          class="button flat circular"
           title="Visit link in new tab"
           aria-label="Visit link in new tab"
         >
-          <span>
-            {link.type === "website" ? (
-              <Website stroke="currentColor" />
-            ) : (
-              <Youtube fill="currentColor" />
-            )}
-          </span>
+          {link.type === "website" ? (
+            <Website stroke="currentColor" />
+          ) : (
+            <Youtube fill="currentColor" />
+          )}
         </a>
       )
     }
@@ -50,109 +47,92 @@ const isDateInFuture = new Date(date) > new Date();
     )
   }
   <footer>
-    📆 {formattedDate}
+    <span class="dim-label"><Icon name="x-office-calendar" emoji="📆" /> {formattedDate}</span>
+    {isDateInFuture && <span class="pill accent"><Icon name="appointment-soon" emoji="🔮" /> Upcoming</span>}
   </footer>
-  {isDateInFuture ? <span class="future">🔮 Upcoming</span> : ""}
 </article>
-<br />
 
 <style>
   article {
-    background-color: var(--base-color);
-    border: 1px solid var(--base-color-085);
-    padding: 0;
-    border-radius: 5px;
-    margin: 0 10px 10px;
-    position: relative;
-
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: var(--spacing);
       position: sticky;
-      top: 0;
-      background-color: var(--base-color);
-      border-radius: 5px 5px 0 0;
-      border-bottom: 1px solid var(--base-color-085);
+      top: var(--headerbar-height);
       z-index: 1;
-
-      span {
-        font-size: 0.75em;
-        padding: 0.5em 1em;
-        background-color: var(--base-color-095);
-        border: 1px solid var(--base-color-085);
-        border-radius: 3px;
-        margin-block-start: -45px;
-        margin-inline-end: 10px;
-        position: sticky;
-        top: 8px;
-      }
-      h1 {
-        font-size: 1.5em;
-        margin: 5px 10px 10px;
-      }
+      padding: var(--spacing) var(--spacing) calc(var(--spacing) * 0.75);
+      background-color: var(--card-bg-color);
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+      border-block-end: 1px solid var(--border-color);
     }
     .contents {
       display: flex;
       justify-content: space-between;
-      align-items: top;
-      padding: 10px 10px 0;
-      font-size: 1.2em;
-      margin-bottom: 10px;
+      align-items: center;
+      gap: var(--spacing);
+      padding: var(--spacing);
+      font-size: 1.0625rem;
     }
-    .link {
-      text-decoration: none;
-      margin: 0.5em;
-      flex-grow: 0;
-      width: 2em;
+    .button {
+      flex-shrink: 0;
+      color: var(--accent-color);
       svg {
-        aspect-ratio: 1/1;
-        width: 2em;
-        height: 2em;
-        &:hover {
-          stroke: var(--link-hover);
-        }
-        &:active,
-        &:focus {
-          stroke: var(--link-active);
-        }
-        &:visited {
-          stroke: var(--link-visited);
-        }
+        width: 22px;
+        height: 22px;
       }
     }
-    .future {
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      padding: 0.25rem 1rem;
-      background: var(--base-color-095);
-      border: 1px solid var(--base-color-085);
-      text-align: center;
-    }
+    /* expander row */
     details {
-      padding: 10px;
-      user-select: none;
+      border-block: 1px solid var(--border-color);
       summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 50px;
+        padding: 0 var(--spacing);
         cursor: pointer;
+        user-select: none;
+        list-style: none;
+        &::-webkit-details-marker {
+          display: none;
+        }
+        &:hover {
+          background-color: color-mix(in srgb, currentColor 3%, transparent);
+        }
+        &:focus-visible {
+          outline-offset: -2px;
+          border-radius: 0;
+        }
+        &::after {
+          content: "";
+          width: 7px;
+          height: 7px;
+          border-block-end: 2px solid currentColor;
+          border-inline-end: 2px solid currentColor;
+          rotate: 45deg;
+          opacity: var(--dim-opacity);
+          transition: rotate 200ms ease;
+        }
+      }
+      &[open] summary {
+        color: var(--accent-color);
+      }
+      &[open] summary::after {
+        rotate: 225deg;
       }
       > div {
-        user-select: text;
+        padding: 0 var(--spacing) var(--spacing);
       }
-    }
-    @media screen and (max-width: 800px) {
-      header {
-        h1 {
-          font-size: 1.2em;
-        }
-      }
-    }
-    .contents {
-      padding: 10px;
     }
     footer {
-      padding: 10px;
-      font-size: 0.75em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--spacing);
+      padding: calc(var(--spacing) * 0.75) var(--spacing);
+      font-size: 0.875rem;
     }
   }
 </style>

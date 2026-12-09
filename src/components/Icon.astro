@@ -1,0 +1,15 @@
+---
+/*
+ * Adwaita symbolic icon (see src/assets/icons).
+ * The SVG is painted with a CSS mask so it takes the current text colour.
+ * The optional emoji stays in the DOM but invisible: copying the text
+ * yields the emoji instead of nothing.
+ */
+interface Props {
+  name: string;
+  emoji?: string;
+}
+const { name, emoji } = Astro.props;
+---
+
+<span class={`icon icon-${name}`} aria-hidden="true">{emoji && <span class="icon-text">{emoji}</span>}</span>

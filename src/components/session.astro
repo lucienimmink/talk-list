@@ -1,95 +1,57 @@
 ---
 import Website from "../assets/website.svg";
+import Icon from "./Icon.astro";
 
 const { title, description, url } = Astro.props.data;
 ---
 
-<article>
+<article class="card">
   <header>
-    <h1>
-      🎤 {title}
-    </h1>
+    <h2 class="title-4"><Icon name="audio-input-microphone" emoji="🎤" /> {title}</h2>
     {
       url ? (
-        <a href={url} target="_blank" rel="noopener noreferrer">
-          <span>
-            <Website stroke="currentColor" />
-          </span>
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="button flat circular"
+          title="Visit link in new tab"
+          aria-label="Visit link in new tab"
+        >
+          <Website stroke="currentColor" />
         </a>
       ) : null
     }
   </header>
-  <div class="contents">
-    <div set:html={description.replaceAll("\n", "<br>")} />
-  </div>
+  <div class="contents" set:html={description.replaceAll("\n", "<br>")} />
 </article>
-<br />
 
 <style>
   article {
-    background-color: var(--base-color);
-    border: 1px solid var(--base-color-085);
-    padding: 0;
-    border-radius: 5px;
-    margin: 0 10px 10px;
-    position: relative;
-
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: var(--spacing);
       position: sticky;
-      top: 0;
-      background-color: var(--base-color);
-      border-radius: 5px 5px 0 0;
-      border-bottom: 1px solid var(--base-color-085);
+      top: var(--headerbar-height);
       z-index: 1;
-
-      h1 {
-        font-size: 1.5em;
-        margin: 5px 10px 10px;
-      }
-      a {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-decoration: none;
-        padding: 0.5em 1em;
-      }
+      min-height: 58px;
+      padding: 6px 6px 6px var(--spacing);
+      background-color: var(--card-bg-color);
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+      border-block-end: 1px solid var(--border-color);
+    }
+    .button {
+      flex-shrink: 0;
+      color: var(--accent-color);
       svg {
-        aspect-ratio: 1/1;
-        width: 2em;
-        height: 2em;
-        &:hover {
-          stroke: var(--link-hover);
-        }
-        &:active,
-        &:focus {
-          stroke: var(--link-active);
-        }
-        &:visited {
-          stroke: var(--link-visited);
-        }
+        width: 22px;
+        height: 22px;
       }
     }
     .contents {
-      display: flex;
-      justify-content: space-between;
-      align-items: top;
-      padding: 10px 10px 0;
-      font-size: 1.2em;
-      margin-bottom: 10px;
-    }
-
-    @media screen and (max-width: 800px) {
-      header {
-        h1 {
-          font-size: 1.2em;
-        }
-      }
-    }
-    .contents {
-      padding: 10px;
+      padding: var(--spacing);
     }
   }
 </style>

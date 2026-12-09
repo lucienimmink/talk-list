@@ -1,0 +1,129 @@
+---
+import Icon from "./Icon.astro";
+
+/*
+ * libadwaita-style primary menu ("hamburger") for the header bar.
+ * Uses the native Popover API: opening, light-dismiss and Esc need no JS.
+ */
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const current = Astro.url.pathname.replace(/\/?$/, "/");
+
+const pages = [
+  { href: base, icon: "user-home", emoji: "🏠", label: "Talks" },
+  { href: `${base}sessions/`, icon: "x-office-document", emoji: "📃", label: "Sessions" },
+];
+const external = [
+  { href: "https://www.teamrockstars.nl", icon: "network-workgroup", emoji: "🏢", label: "The place I work for" },
+  { href: "https://www.jsmusicdb.com", icon: "audio-x-generic", emoji: "🎼", label: "My spare-time music streamer" },
+  { href: "https://www.github.com/lucienimmink", icon: "utilities-terminal", emoji: "🧑‍💻", label: "Source-code for all my projects" },
+];
+---
+
+<button
+  class="button flat menu-button"
+  popovertarget="main-menu"
+  aria-label="Main menu"
+  title="Main menu"
+>
+  <Icon name="open-menu" />
+</button>
+
+<nav id="main-menu" class="menu-popover" popover aria-label="Main menu">
+  <ul>
+    {
+      pages.map(({ href, icon, emoji, label }) => (
+        <li>
+          <a href={href} aria-current={href === current ? "page" : undefined}>
+            <Icon name={icon} emoji={emoji} /> {label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <hr />
+  <ul>
+    {
+      external.map(({ href, icon, emoji, label }) => (
+        <li>
+          <a href={href}>
+            <Icon name={icon} emoji={emoji} /> {label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .menu-button:has(+ :popover-open) {
+    background-color: color-mix(in srgb, currentColor 16%, transparent);
+  }
+
+  .menu-popover {
+    position: fixed;
+    inset: auto;
+    top: calc(var(--headerbar-height) - 4px);
+    right: 6px;
+    margin: 0;
+    min-width: 220px;
+    max-width: calc(100vw - 12px);
+    padding: 6px;
+    border: none;
+    border-radius: var(--radius-card);
+    background-color: var(--popover-bg-color);
+    color: var(--window-fg-color);
+    box-shadow:
+      0 0 0 1px var(--border-color),
+      0 1px 5px 1px light-dark(rgb(0 0 6 / 0.09), rgb(0 0 6 / 0.3)),
+      0 2px 14px 3px light-dark(rgb(0 0 6 / 0.05), rgb(0 0 6 / 0.2));
+
+    opacity: 0;
+    translate: 0 -6px;
+    transition:
+      opacity 150ms ease,
+      translate 150ms ease,
+      display 150ms allow-discrete,
+      overlay 150ms allow-discrete;
+
+    &:popover-open {
+      opacity: 1;
+      translate: 0 0;
+      @starting-style {
+        opacity: 0;
+        translate: 0 -6px;
+      }
+    }
+
+    hr {
+      margin: 6px 0;
+      border: none;
+      border-block-start: 1px solid var(--border-color);
+    }
+    a {
+      display: block;
+      padding: 6px 12px;
+      line-height: 20px;
+      border-radius: var(--radius-button);
+      color: inherit;
+      text-decoration: none;
+      white-space: nowrap;
+      &:hover {
+        background-color: color-mix(in srgb, currentColor 7%, transparent);
+      }
+      &:active {
+        background-color: color-mix(in srgb, currentColor 16%, transparent);
+      }
+      &:focus-visible {
+        outline-offset: -2px;
+      }
+      .icon {
+        margin-inline-end: 6px;
+      }
+      &[aria-current="page"] {
+        font-weight: 700;
+        color: var(--accent-color);
+        background-color: color-mix(in srgb, var(--accent-bg-color) 12%, transparent);
+      }
+    }
+  }
+</style>

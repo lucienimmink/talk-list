@@ -1,27 +1,287 @@
+/*
+ * libadwaita-inspired styling.
+ * Colours follow the libadwaita named colours; light/dark variants are resolved
+ * with light-dark(), driven by `color-scheme` on :root. The theme switcher
+ * (see ThemeSwitcher.astro) overrides `color-scheme` purely with :has().
+ */
 :root {
-  --base-color: rgb(240 240 240);
-  --base-color-085: oklch(from var(--base-color) calc(l * 0.85) c h);
-  --base-color-095: oklch(from var(--base-color) calc(l * 0.95) c h);
-  --link-color: green;
-  --link-hover: oklch(from var(--link-color) calc(l * 0.5) c h);
-  --link-active: oklch(from var(--link-color) calc(l * 1.5) c h);
-  --link-visited: oklch(from var(--link-color) l c calc(h * 1.5));
+  color-scheme: light dark;
+
+  /* accent */
+  --accent-bg-color: #3584e4;
+  --accent-fg-color: #ffffff;
+  --accent-color: light-dark(#0461be, #81d0ff);
+  --link-color: var(--accent-color);
+  --link-visited-color: light-dark(#613583, #dc8add);
+
+  /* surfaces */
+  --window-bg-color: light-dark(#fafafb, #222226);
+  --window-fg-color: light-dark(rgb(0 0 6 / 0.8), #ffffff);
+  --headerbar-bg-color: light-dark(#ffffff, #2e2e32);
+  --headerbar-fg-color: var(--window-fg-color);
+  --headerbar-shade-color: light-dark(rgb(0 0 6 / 0.12), rgb(0 0 6 / 0.36));
+  /* opaque so sticky card headers don't show content scrolling underneath */
+  --card-bg-color: light-dark(#ffffff, #343438);
+  --card-fg-color: var(--window-fg-color);
+  --popover-bg-color: light-dark(#ffffff, #36363a);
+  --border-color: light-dark(rgb(0 0 6 / 0.15), rgb(255 255 255 / 0.15));
+  --card-shadow:
+    0 0 0 1px light-dark(rgb(0 0 6 / 0.03), rgb(0 0 6 / 0.09)),
+    0 1px 3px 1px light-dark(rgb(0 0 6 / 0.07), rgb(0 0 6 / 0.2)),
+    0 2px 6px 2px light-dark(rgb(0 0 6 / 0.03), rgb(0 0 6 / 0.09));
+
+  /* misc */
+  --dim-opacity: 0.55;
+  --focus-ring: 2px solid color-mix(in srgb, var(--accent-color) 50%, transparent);
+  --radius-card: 12px;
+  --radius-button: 6px;
+  --headerbar-height: 47px;
+  --spacing: 12px;
+
+  --font-family: "Adwaita Sans", Cantarell, Inter, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mono-font-family: "Adwaita Mono", "Source Code Pro", ui-monospace, "Cascadia Mono", monospace;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --base-color: rgb(30 30 30);
-    --base-color-085: oklch(from var(--base-color) calc(l * 1.25) c h);
-    --base-color-095: oklch(from var(--base-color) calc(l * 1.15) c h);
-    --link-color: lightgreen;
-    --link-active: oklch(from var(--link-color) calc(l * 0.75) c h);
-  }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
-html, body {
+
+html,
+body {
   margin: 0;
   padding: 0;
-  background-color: contrast-color(contrast-color(var(--base-color)));
-  color: contrast-color(var(--base-color));
+  background-color: var(--window-bg-color);
+  color: var(--window-fg-color);
+  font-family: var(--font-family);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
+
+::selection {
+  background-color: color-mix(in srgb, var(--accent-bg-color) 25%, transparent);
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-button);
+}
+
+/* --- typography (libadwaita style classes) --- */
+h1,
+.title-1 {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 var(--spacing);
+}
+h2,
+.title-2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0;
+}
+.title-3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.title-4 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.heading {
+  font-size: 1rem;
+  font-weight: 700;
+}
+p {
+  margin: 0 0 var(--spacing);
+}
+.dim-label {
+  opacity: var(--dim-opacity);
+}
+.mono {
+  font-family: var(--mono-font-family);
+}
+
+/* --- links --- */
+a {
+  color: var(--link-color);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  &:visited {
+    color: var(--link-visited-color);
+  }
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* --- lists --- */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* --- card --- */
+.card {
+  background-color: var(--card-bg-color);
+  color: var(--card-fg-color);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+}
+
+/* --- buttons --- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  min-width: 34px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: var(--radius-button);
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  &:visited {
+    color: inherit;
+  }
+  &:hover {
+    background-color: color-mix(in srgb, currentColor 15%, transparent);
+  }
+  &:active {
+    background-color: color-mix(in srgb, currentColor 30%, transparent);
+  }
+  &.flat {
+    background-color: transparent;
+    &:hover {
+      background-color: color-mix(in srgb, currentColor 7%, transparent);
+    }
+    &:active {
+      background-color: color-mix(in srgb, currentColor 16%, transparent);
+    }
+  }
+  &.circular {
+    border-radius: 9999px;
+    padding: 5px;
+  }
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* --- icons (Adwaita symbolic, painted via mask; see Icon.astro) --- */
+.icon {
+  display: inline-block;
+  position: relative;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 0.15em;
+  vertical-align: -0.125em;
+  overflow: hidden;
+  background-color: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+  flex-shrink: 0;
+}
+/* the emoji fallback: invisible, but still part of copied text */
+.icon-text {
+  position: absolute;
+  inset: 0;
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0;
+}
+.icon-audio-input-microphone {
+  --icon: url("../assets/icons/audio-input-microphone-symbolic.svg");
+}
+.icon-mark-location {
+  --icon: url("../assets/icons/mark-location-symbolic.svg");
+}
+.icon-x-office-presentation {
+  --icon: url("../assets/icons/x-office-presentation-symbolic.svg");
+}
+.icon-x-office-calendar {
+  --icon: url("../assets/icons/x-office-calendar-symbolic.svg");
+}
+.icon-appointment-soon {
+  --icon: url("../assets/icons/appointment-soon-symbolic.svg");
+}
+.icon-user-home {
+  --icon: url("../assets/icons/user-home-symbolic.svg");
+}
+.icon-x-office-document {
+  --icon: url("../assets/icons/x-office-document-symbolic.svg");
+}
+.icon-network-workgroup {
+  --icon: url("../assets/icons/network-workgroup-symbolic.svg");
+}
+.icon-audio-x-generic {
+  --icon: url("../assets/icons/audio-x-generic-symbolic.svg");
+}
+.icon-utilities-terminal {
+  --icon: url("../assets/icons/utilities-terminal-symbolic.svg");
+}
+.icon-open-menu {
+  --icon: url("../assets/icons/open-menu-symbolic.svg");
+}
+.icon-computer {
+  --icon: url("../assets/icons/computer-symbolic.svg");
+}
+.icon-weather-clear {
+  --icon: url("../assets/icons/weather-clear-symbolic.svg");
+}
+.icon-weather-clear-night {
+  --icon: url("../assets/icons/weather-clear-night-symbolic.svg");
+}
+
+/* --- pills / tags --- */
+.pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--accent-bg-color) 15%, transparent);
+  color: var(--accent-color);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+  &.accent {
+    background-color: var(--accent-bg-color);
+    color: var(--accent-fg-color);
+  }
+}
+
+/* --- accent touches --- */
+.accent {
+  color: var(--accent-color);
+}
+/* the <li> brand mark */
+.brand,
+.brand:visited {
+  color: var(--accent-color);
+}
+/* icons inside cards use the accent colour */
+.card .icon {
+  color: var(--accent-color);
+}
+/* highlighted card (e.g. upcoming talk) */
+.card.highlight {
+  box-shadow:
+    0 0 0 2px var(--accent-bg-color),
+    var(--card-shadow);
+}
+
+/* --- page layout --- */
 #container {
   container-type: inline-size;
   container-name: main-container;
@@ -29,57 +289,40 @@ html, body {
 .content-wrapper {
   display: flex;
   flex-direction: row;
-  font-family: sans-serif;
-  align-items: top;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 2) var(--spacing);
 }
-main {
-  margin-block-start: 10px;
+.content-wrapper > main {
+  flex-grow: 1;
+  min-width: 0;
+  > ul {
+    display: grid;
+    gap: calc(var(--spacing) * 1.5);
+    margin-block-start: calc(var(--spacing) * 2);
+  }
 }
 aside {
-  flex-grow: 0;
-  flex-shrink: 0;
-  width: 20vw;
-  max-width: 25%;
-  padding: 10px;
-  box-sizing: border-box;
-  border-inline-start: 1px solid var(--base-color);
-}
-main {
-  flex-grow: 1;
-}
-h1 {
-  font-size: 2em;
-  margin: 0 10px;
-}
-p {
-  margin: 10px;
-}
-ul {
-  list-style: none;
-  padding: 0;
-}
-a {
-  color: var(--link-color);
-  &:hover {
-    color: var(--link-hover);
-  }
-  &:active {
-    color: var(--link-active);
-  }
-  &:visited {
-    color: var(--link-visited);
-  }
+  flex: 0 0 clamp(240px, 25%, 320px);
+  position: sticky;
+  top: calc(var(--headerbar-height) + var(--spacing) * 2);
 }
 
-@container main-container (width < 430px) {
+@container main-container (width < 720px) {
   .content-wrapper {
     flex-direction: column;
   }
   aside {
+    position: static;
+    flex-basis: auto;
     width: 100%;
-    max-width: 100%;
-    border-inline-start: none;
-    border-block-end: 1px solid var(--base-color);
-    margin-block-end: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }
