@@ -1,8 +1,25 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Brand from "../components/Brand.astro";
+import { getCollection } from "astro:content";
+import Talk from "../components/Talk.astro";
+import Layout from "../layouts/Layout.astro";
+
+const sessions = new Map(
+  (await getCollection("sessions")).map(({ data }) => [data.sessionID, data]),
+);
+const talks = (await getCollection("talks"))
+  .map(({ data }) => ({ ...data, session: sessions.get(data.sessionID!) }))
+  .sort((a, b) => b.date.localeCompare(a.date));
 ---
 
-<Layout title="Talks">
-	<Welcome />
+<Layout
+  title="Talks"
+  documentTitle="Talks by Lucien Immink - conferences and meetups"
+  description="Every conference talk and meetup by Lucien Immink, Google Developer Expert in Web Technologies: accessibility, web components, APIs for UI and the modern web."
+>
+  <h1>{talks.length + 1}+ Talks given by <Brand /></h1>
+  <p class="dim-label">Here are some of the talks I have given.</p>
+  <ul class="card-list" role="list">
+    {talks.map((talk) => <li><Talk {...talk} /></li>)}
+  </ul>
 </Layout>

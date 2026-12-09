@@ -1,0 +1,51 @@
+---
+import Brand from "./Brand.astro";
+import { Picture } from "astro:assets";
+import portrait from "../assets/lucien-immink.jpg";
+---
+
+<section class="card about">
+  <Picture
+    src={portrait}
+    width={128}
+    height={128}
+    densities={[1, 2]}
+    formats={["avif"]}
+    fallbackFormat="jpg"
+    alt="Portrait of Lucien Immink"
+    loading="eager"
+  />
+  <h2 class="title-2">Bio</h2>
+  <p>Lucien Immink, also known as <Brand /></p>
+  <p>
+    Is a former software engineer who, at some point, saw the light and embraced Clippy as his digital overlord.
+  </p>
+  <p>
+    As a Principal Consultant, <Brand /> helps organisations turn complex digital challenges into clear decisions, realistic strategies, and solutions that deliver tangible value. Operating at the intersection of business, technology, and execution, he helps organisations translate digital ambitions into measurable outcomes.
+  </p>
+  <p>
+    His areas of expertise include digital strategy, software quality, delivery excellence, accessibility, and modern product development. He does not see AI as an end in itself or as the buzzword of the month, but as a practical tool for gaining insights faster, making better decisions, and creating meaningful value for organisations and their customers. Clippy would accept nothing less.
+  </p>
+  <p>
+    <Brand /> has been a Google Developer Expert in Web Technologies since 2022 and is known for his pragmatic approach, analytical mindset, and healthy dislike of solutions that are more complicated than the problems they are trying to solve.
+  </p>
+</section>
+
+<style is:global>
+  .about {
+    padding: calc(var(--spacing) * 1.5);
+    img {
+      display: block;
+      margin: 0 auto calc(var(--spacing) * 1.5);
+      border-radius: 50%;
+      outline: 3px solid var(--accent-bg-color);
+      outline-offset: 3px;
+    }
+    h2 {
+      margin-block-end: var(--spacing);
+    }
+    p:last-child {
+      margin-block-end: 0;
+    }
+  }
+</style>

@@ -1,0 +1,114 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Description from "./Description.astro";
+import Icon from "./Icon.astro";
+
+type Props = CollectionEntry<"talks">["data"] & {
+  session?: CollectionEntry<"sessions">["data"];
+};
+const { venue, location, title, date, link, session } = Astro.props;
+
+const formattedDate = new Intl.DateTimeFormat("en", { year: "numeric", month: "long" }).format(new Date(date));
+const isUpcoming = new Date(date) > new Date();
+const talkTitle = session?.title ?? title;
+const linkLabel = link && `${link.type === "youtube" ? "Video" : "Website"}: ${talkTitle} at ${venue} (opens in new tab)`;
+---
+
+<article class:list={["card", "talk", { highlight: isUpcoming }]}>
+  <header>
+    <h2 class="title-4"><Icon name="audio-input-microphone" emoji="🎤" /> {venue}</h2>
+    <span class="pill"><Icon name="mark-location" emoji="🌐" /> {location}</span>
+  </header>
+  <div class="talk-title">
+    <span><Icon name="x-office-presentation" emoji="🗣️" /> {talkTitle}</span>
+    {
+      link && (
+        <a href={link.url} target="_blank" rel="noopener noreferrer" class="button flat circular" title={linkLabel}>
+          <Icon name={link.type} />
+          <span class="visually-hidden">{linkLabel}</span>
+        </a>
+      )
+    }
+  </div>
+  {
+    session && (
+      <details>
+        <summary>Summary</summary>
+        <Description text={session.description} />
+      </details>
+    )
+  }
+  <footer>
+    <time class="dim-label" datetime={date}><Icon name="x-office-calendar" emoji="📆" /> {formattedDate}</time>
+    {isUpcoming && <span class="pill accent"><Icon name="appointment-soon" emoji="🔮" /> Upcoming</span>}
+  </footer>
+</article>
+
+<style is:global>
+  .talk {
+    > header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px var(--spacing);
+      padding: var(--spacing) var(--spacing) calc(var(--spacing) * 0.75);
+    }
+    .talk-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--spacing);
+      padding: var(--spacing);
+      font-size: 1.0625rem;
+    }
+    /* expander row */
+    details {
+      border-block: 1px solid var(--border-color);
+      &[open] > summary {
+        color: var(--accent-color);
+        &::after {
+          rotate: 225deg;
+        }
+      }
+    }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 50px;
+      padding: 0 var(--spacing);
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+      &::-webkit-details-marker {
+        display: none;
+      }
+      &:hover {
+        background-color: color-mix(in srgb, currentColor 3%, transparent);
+      }
+      &:focus-visible {
+        outline-offset: -2px;
+        border-radius: 0;
+      }
+      &::after {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-block-end: 2px solid;
+        border-inline-end: 2px solid;
+        rotate: 45deg;
+        opacity: var(--dim-opacity);
+        transition: rotate 200ms ease;
+      }
+    }
+    > footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--spacing);
+      padding: calc(var(--spacing) * 0.75) var(--spacing);
+      font-size: 0.875rem;
+    }
+  }
+</style>

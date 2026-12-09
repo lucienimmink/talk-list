@@ -1,69 +1,60 @@
 ---
 import "../styles/styles.css";
-import ThemeSwitcher from "../components/ThemeSwitcher.astro";
+import About from "../components/About.astro";
 import MainMenu from "../components/MainMenu.astro";
+import ThemeSwitcher from "../components/ThemeSwitcher.astro";
 
-const { title = "Talk list" } = Astro.props;
+interface Props {
+  /** short title, shown in the header bar */
+  title: string;
+  /** full document title for search results and link previews (aim for 30–60 characters) */
+  documentTitle: string;
+  /** meta description (aim for 120–160 characters) */
+  description: string;
+}
+const { title, documentTitle, description } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(`${base}og-image.jpg`, Astro.site);
 ---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<meta name="color-scheme" content="light dark" />
-		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="a comprehesive list of talks given by Lucien Immink" />
-		<title>Lucien Immink - Talk list</title>
-	</head>
-	<body>
-		<header class="headerbar">
-			<div class="start">
-				<a href={base} class="button flat mono brand" title="Lucien Immink - home">&lt;li&gt;</a>
-			</div>
-			<span class="title">{title}</span>
-			<div class="end">
-				<ThemeSwitcher />
-				<MainMenu />
-			</div>
-		</header>
-		<div class="page"><slot /></div>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{documentTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lucien Immink - Talk list" />
+    <meta property="og:locale" content="en" />
+    <meta property="og:title" content={documentTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Portrait of Lucien Immink" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="headerbar">
+      <a href={base} class="button flat mono brand" title="Lucien Immink - home" aria-label="Lucien Immink - home">&lt;li&gt;</a>
+      <span class="headerbar-title">{title}</span>
+      <div class="headerbar-end">
+        <ThemeSwitcher />
+        <MainMenu />
+      </div>
+    </header>
+    <div class="page">
+      <main id="content"><slot /></main>
+      <aside aria-label="About Lucien Immink"><About /></aside>
+    </div>
+  </body>
 </html>
-
-<style>
-	body {
-		min-height: 100dvh;
-	}
-	.headerbar {
-		position: sticky;
-		top: 0;
-		z-index: 10;
-		display: grid;
-		grid-template-columns: 1fr auto 1fr;
-		align-items: center;
-		min-height: var(--headerbar-height);
-		padding: 6px;
-		background-color: var(--headerbar-bg-color);
-		color: var(--headerbar-fg-color);
-		box-shadow: 0 1px var(--headerbar-shade-color);
-
-		.title {
-			font-weight: 700;
-			white-space: nowrap;
-			overflow: hidden;
-			text-overflow: ellipsis;
-		}
-		.end {
-			justify-self: end;
-			display: flex;
-			align-items: center;
-			gap: 12px;
-		}
-	}
-	.page {
-		width: 100%;
-		max-width: 1200px;
-		margin-inline: auto;
-	}
-</style>

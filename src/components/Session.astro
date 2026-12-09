@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Description from "./Description.astro";
+import Icon from "./Icon.astro";
+
+type Props = CollectionEntry<"sessions">["data"];
+const { title, description, url } = Astro.props;
+---
+
+<article class="card session">
+  <header>
+    <h2 class="title-4"><Icon name="audio-input-microphone" emoji="🎤" /> {title}</h2>
+    {
+      url && (
+        <a href={url} target="_blank" rel="noopener noreferrer" class="button flat circular" title={`Website about ${title} (opens in new tab)`}>
+          <Icon name="website" />
+          <span class="visually-hidden">Website about {title} (opens in new tab)</span>
+        </a>
+      )
+    }
+  </header>
+  <Description text={description} />
+</article>
+
+<style is:global>
+  .session {
+    > header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--spacing);
+      min-height: 58px;
+      padding: 6px 6px 6px var(--spacing);
+    }
+    > .description {
+      padding-block-start: var(--spacing);
+    }
+  }
+</style>

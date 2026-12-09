@@ -1,0 +1,22 @@
+---
+/* Plain-text description: blank lines become paragraphs, single newlines are kept by CSS. */
+interface Props {
+  text: string;
+}
+const paragraphs = Astro.props.text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+---
+
+<div class="description">{paragraphs.map((p) => <p>{p}</p>)}</div>
+
+<style is:global>
+  .description {
+    padding: 0 var(--spacing) var(--spacing);
+    white-space: pre-line;
+    > p {
+      margin: 0 0 0.75em;
+      &:last-child {
+        margin: 0;
+      }
+    }
+  }
+</style>

@@ -14,7 +14,7 @@ const options = [
 ---
 
 <fieldset class="theme-switcher">
-  <legend class="visually-hidden">Theme</legend>
+  <legend class="visually-hidden">Colour scheme</legend>
   {
     options.map(({ value, icon, label }) => (
       <label class="toggle" title={label}>
@@ -47,15 +47,14 @@ const options = [
 </script>
 
 <style is:global>
+  /* theme selection: pure CSS */
   :root:has(.theme-switcher input[value="light"]:checked) {
     color-scheme: light;
   }
   :root:has(.theme-switcher input[value="dark"]:checked) {
     color-scheme: dark;
   }
-</style>
 
-<style>
   /* AdwToggleGroup: tinted track, the active toggle is raised */
   .theme-switcher {
     display: flex;
@@ -66,15 +65,7 @@ const options = [
     border-radius: 9px;
     background-color: color-mix(in srgb, currentColor 10%, transparent);
   }
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .toggle {
+  .theme-switcher .toggle {
     position: relative;
     display: grid;
     place-items: center;
@@ -89,9 +80,10 @@ const options = [
     &:hover {
       background-color: color-mix(in srgb, currentColor 7%, transparent);
     }
+    /* checked: solid accent so the state doesn't rely on a subtle shade (WCAG 1.4.11) */
     &:has(:checked) {
-      background-color: var(--toggle-checked-bg);
-      color: var(--accent-color);
+      background-color: light-dark(var(--accent-strong-bg-color), var(--accent-color));
+      color: light-dark(var(--accent-fg-color), #1d1d20);
       box-shadow: 0 1px 3px light-dark(rgb(0 0 6 / 0.2), rgb(0 0 6 / 0.4));
     }
     &:has(:focus-visible) {
@@ -113,8 +105,5 @@ const options = [
         outline: none;
       }
     }
-  }
-  .theme-switcher {
-    --toggle-checked-bg: light-dark(#ffffff, rgb(255 255 255 / 0.2));
   }
 </style>

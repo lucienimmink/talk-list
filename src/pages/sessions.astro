@@ -1,8 +1,20 @@
 ---
-import SessionsLayout from '../components/Sessions.astro';
-import Layout from '../layouts/Layout.astro';
+import Brand from "../components/Brand.astro";
+import { getCollection } from "astro:content";
+import Session from "../components/Session.astro";
+import Layout from "../layouts/Layout.astro";
+
+const sessions = await getCollection("sessions");
 ---
 
-<Layout title="Sessions">
-	<SessionsLayout />
+<Layout
+  title="Sessions"
+  documentTitle="Sessions by Lucien Immink - talks for your event"
+  description="Book Lucien Immink for your conference or meetup: sessions on web accessibility, design-first APIs for UI components, web components and Project Fugu."
+>
+  <h1><Brand /> is available for {sessions.length + 1}+ sessions</h1>
+  <p class="dim-label">Here are some of the current sessions I offer.</p>
+  <ul class="card-list" role="list">
+    {sessions.map(({ data }) => <li><Session {...data} /></li>)}
+  </ul>
 </Layout>
