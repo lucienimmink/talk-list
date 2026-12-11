@@ -10,7 +10,7 @@
     "deploy": "pnpm run build && node ./scripts/deploy.js"
   },
   "dependencies": {
-    "astro": "^7.5.0",
+    "astro": "^7.5.1",
     "sharp": "^0.35.6"
   },
   "devEngines": {
