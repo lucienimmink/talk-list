@@ -1,0 +1,152 @@
+---
+import { Picture } from "astro:assets";
+import { getCollection } from "astro:content";
+import portrait from "../assets/lucien-immink.jpg";
+import Bio from "../components/Bio.astro";
+import Brand from "../components/Brand.astro";
+import NavCard from "../components/NavCard.astro";
+import Layout from "../layouts/Layout.astro";
+
+const talks = (await getCollection("talks"))
+  .map(({ data }) => data)
+  .sort((a, b) => b.date.localeCompare(a.date));
+const sessions = (await getCollection("sessions")).map(({ data }) => data);
+const projects = (await getCollection("projects"))
+  .map(({ data }) => data)
+  .sort((a, b) => a.order - b.order);
+
+const cards = [
+  {
+    href: "/talk-list/",
+    icon: "x-office-presentation",
+    emoji: "🗣️",
+    title: "Talks",
+    description: `The ${talks.length + 1}+ talks I have given at conferences and meetups.`,
+    highlightsLabel: "Latest",
+    highlights: talks.slice(0, 3).map(({ venue }) => venue),
+  },
+  {
+    href: "/sessions/",
+    icon: "audio-input-microphone",
+    emoji: "🎤",
+    title: "Sessions",
+    description: "The sessions I offer for your conference or meetup.",
+    highlightsLabel: "For example",
+    highlights: sessions.slice(0, 3).map(({ title }) => title),
+  },
+  {
+    href: "/projects/",
+    icon: "applications-engineering",
+    emoji: "🧩",
+    title: "Projects",
+    description: "The open-source apps I build in my spare time.",
+    highlightsLabel: "For example",
+    highlights: projects.slice(0, 3).map(({ name }) => name),
+  },
+];
+---
+
+<Layout
+  title="Home"
+  documentTitle="Lucien Immink - consultant, speaker and web developer"
+  description="Lucien Immink is a Principal Consultant and Google Developer Expert in Web Technologies. Find the talks, the sessions for your event and open-source projects."
+  aside={false}
+>
+  <section class="hero">
+    <Picture
+      src={portrait}
+      width={176}
+      height={176}
+      densities={[1, 2]}
+      formats={["avif"]}
+      fallbackFormat="jpg"
+      alt="Portrait of Lucien Immink"
+      loading="eager"
+    />
+    <div>
+      <h1>Lucien Immink <span class="mono brand" aria-hidden="true">&lt;li&gt;</span></h1>
+      <p class="roles">Principal Consultant and Google Developer Expert in Web Technologies</p>
+      <p class="dim-label">
+        A former software engineer who, at some point, saw the light and embraced Clippy as his digital overlord.
+      </p>
+    </div>
+  </section>
+
+  <ul class="nav-cards" role="list">
+    {cards.map((card) => <li><NavCard {...card} /></li>)}
+  </ul>
+
+  <section class="landing-bio">
+    <h2>About <Brand /></h2>
+    <Bio />
+  </section>
+
+  <p class="moved">
+    Looking for JSMusicDB? It has moved to <a href="https://www.jsmusicdb.com/">www.jsmusicdb.com</a>.
+  </p>
+</Layout>
+
+<style>
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+    h1 {
+      font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+      text-wrap: balance;
+    }
+    p {
+      max-width: 60ch;
+    }
+    p:last-child {
+      margin: 0;
+    }
+    .roles {
+      font-size: 1.25rem;
+      line-height: 1.4;
+    }
+    :global(img) {
+      display: block;
+      flex-shrink: 0;
+      border-radius: 50%;
+      outline: 3px solid var(--accent-bg-color);
+      outline-offset: 3px;
+    }
+  }
+  .nav-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(var(--spacing) * 2);
+  }
+  .landing-bio {
+    max-width: 70ch;
+    margin-block: calc(var(--spacing) * 5) calc(var(--spacing) * 3);
+    h2 {
+      margin-block-end: var(--spacing);
+    }
+  }
+  .moved {
+    padding-block-start: calc(var(--spacing) * 1.5);
+    border-block-start: 1px solid var(--border-color);
+  }
+
+  @media (width < 860px) {
+    .nav-cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (width < 600px) {
+    .hero {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: calc(var(--spacing) * 2);
+      padding-block: var(--spacing) calc(var(--spacing) * 2.5);
+      :global(img) {
+        width: 128px;
+        height: 128px;
+        margin: 6px;
+      }
+    }
+  }
+</style>

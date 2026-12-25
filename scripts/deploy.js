@@ -8,7 +8,12 @@ const source = path.join(__dirname, "../dist");
 
 const SMB_SERVER = "diskstation";
 const SMB_SHARE = "web";
-const SITE_DIR = "talk-list";
+/*
+ * The site lives at the root of the share, next to other sites and the Cast
+ * receiver of JSMusicDB (cast/, css/, js/, images/ and icons/). Files are only
+ * added or overwritten there; just these folders, entirely ours, are cleaned.
+ */
+const OWN_DIRS = ["_astro", "talk-list"];
 
 const exists = async (dir) => {
     try {
@@ -34,11 +39,19 @@ const findGvfsShare = async () => {
     return mount && path.join(gvfs, mount);
 };
 
+/* The mDNS name (.local) works on most networks; the plain name needs NetBIOS or DNS. */
 const linuxShare = async () => {
     let share = await findGvfsShare();
-    if (!share) {
-        console.log(`🔌 Mounting smb://${SMB_SERVER}/${SMB_SHARE}`);
-        execFileSync("gio", ["mount", `smb://${SMB_SERVER}/${SMB_SHARE}`], { stdio: "inherit" });
+    for (const server of [`${SMB_SERVER}.local`, SMB_SERVER]) {
+        if (share) break;
+        const url = `smb://${server}/${SMB_SHARE}`;
+        console.log(`🔌 Mounting ${url}`);
+        try {
+            execFileSync("gio", ["mount", url], { stdio: "inherit" });
+        } catch {
+            console.log(`⚠️  Could not mount ${url}`);
+            continue;
+        }
         share = await findGvfsShare();
     }
     return share;
@@ -81,17 +94,15 @@ if (!shareRoot || !(await exists(shareRoot))) {
     console.error(`❌ The web share is not available${shareRoot ? ` at ${shareRoot}` : ""}`);
     process.exit(1);
 }
-if (!(await exists(source))) {
-    console.error(`❌ ${source} not found; run the build first`);
+if (!(await exists(path.join(source, "index.html")))) {
+    console.error(`❌ ${source} has no site; run the build first`);
     process.exit(1);
 }
 
-const destination = path.join(shareRoot, SITE_DIR);
-
-await fs.rm(destination, { recursive: true, force: true });
-console.log(`🗑️  ${destination} removed`);
-await fs.mkdir(destination, { recursive: true });
-console.log(`🪄  ${destination} created`);
-await copyDir(source, destination);
-console.log(`🎉 Files copied from ${source} to ${destination}`);
+for (const dir of OWN_DIRS) {
+    await fs.rm(path.join(shareRoot, dir), { recursive: true, force: true });
+    console.log(`🗑️  ${path.join(shareRoot, dir)} removed`);
+}
+await copyDir(source, shareRoot);
+console.log(`🎉 Files copied from ${source} to ${shareRoot}`);
 process.exit(0);

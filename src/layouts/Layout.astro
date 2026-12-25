@@ -11,8 +11,10 @@ interface Props {
   documentTitle: string;
   /** meta description (aim for 120–160 characters) */
   description: string;
+  /** show the bio next to the content */
+  aside?: boolean;
 }
-const { title, documentTitle, description } = Astro.props;
+const { title, documentTitle, description, aside = true } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(`${base}og-image.jpg`, Astro.site);
@@ -30,7 +32,7 @@ const ogImage = new URL(`${base}og-image.jpg`, Astro.site);
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Lucien Immink - Talk list" />
+    <meta property="og:site_name" content="Lucien Immink" />
     <meta property="og:locale" content="en" />
     <meta property="og:title" content={documentTitle} />
     <meta property="og:description" content={description} />
@@ -54,7 +56,7 @@ const ogImage = new URL(`${base}og-image.jpg`, Astro.site);
     </header>
     <div class="page">
       <main id="content"><slot /></main>
-      <aside aria-label="About Lucien Immink" tabindex="0"><About /></aside>
+      {aside && <aside aria-label="About Lucien Immink" tabindex="0"><About /></aside>}
     </div>
   </body>
 </html>

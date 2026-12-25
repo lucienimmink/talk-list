@@ -1,6 +1,18 @@
-# Talk-list
+# www.arielext.org
 
-A list of talks given by Lucien Immink. Site generated using [astro](https://astro.build/)
+The personal site of Lucien Immink:
+
+| Page          | Content                                  |
+| :------------ | :--------------------------------------- |
+| `/`           | Landing page                             |
+| `/talk-list/` | Talks given at conferences and meetups   |
+| `/sessions/`  | Sessions available for events            |
+| `/projects/`  | Personal open-source projects            |
+
+`pnpm run deploy` builds the site and copies it to the root of the web share. Other
+folders there, such as `cast/` of JSMusicDB, are left alone.
+
+Site generated using [astro](https://astro.build/)
 
 ## 🧞 Commands
 

@@ -9,7 +9,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const current = Astro.url.pathname.replace(/\/?$/, "/");
 
 const pages = [
-  { href: base, icon: "user-home", emoji: "🏠", label: "Talks" },
+  { href: base, icon: "user-home", emoji: "🏠", label: "Home" },
+  { href: `${base}talk-list/`, icon: "x-office-presentation", emoji: "🗣️", label: "Talks" },
   { href: `${base}sessions/`, icon: "x-office-document", emoji: "📃", label: "Sessions" },
   { href: `${base}projects/`, icon: "applications-engineering", emoji: "🧩", label: "Projects" },
 ];

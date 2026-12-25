@@ -1,0 +1,101 @@
+---
+import Icon from "./Icon.astro";
+
+/* Large card on the landing page. The title's link covers the whole card. */
+interface Props {
+  href: string;
+  icon: string;
+  emoji: string;
+  title: string;
+  description: string;
+  /** label above the highlights, e.g. "Latest" */
+  highlightsLabel: string;
+  highlights: string[];
+}
+const { href, icon, emoji, title, description, highlightsLabel, highlights } = Astro.props;
+---
+
+<article class="card nav-card">
+  <span class="nav-card-icon"><Icon name={icon} emoji={emoji} /></span>
+  <h2><a href={href}>{title}</a></h2>
+  <p>{description}</p>
+  <div class="highlights">
+    <h3 class="dim-label">{highlightsLabel}</h3>
+    <ul role="list">
+      {highlights.map((highlight) => <li>{highlight}</li>)}
+    </ul>
+  </div>
+</article>
+
+<style is:global>
+  .nav-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: calc(var(--spacing) * 2);
+    transition: background-color 200ms ease;
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--accent-bg-color) 8%, var(--card-bg-color));
+    }
+    &:active {
+      background-color: color-mix(in srgb, var(--accent-bg-color) 16%, var(--card-bg-color));
+    }
+    &:has(a:focus-visible) {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .nav-card-icon {
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      margin-block-end: calc(var(--spacing) * 1.5);
+      border-radius: var(--radius-card);
+      background-color: color-mix(in srgb, var(--accent-bg-color) 15%, transparent);
+      .icon {
+        width: 32px;
+        height: 32px;
+        margin: 0;
+      }
+    }
+    h2 {
+      margin-block-end: 6px;
+    }
+    h2 a {
+      color: inherit;
+      text-decoration: none;
+      &:focus-visible {
+        outline: none;
+      }
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: var(--radius-card);
+      }
+    }
+    &:hover h2 a {
+      color: var(--accent-color);
+    }
+    .highlights {
+      margin-block-start: 6px;
+      padding-block-start: var(--spacing);
+      border-block-start: 1px solid var(--border-color);
+    }
+    h3 {
+      margin: 0 0 6px;
+      font-size: 0.875rem;
+      font-weight: 400;
+    }
+    li + li {
+      margin-block-start: 6px;
+    }
+    li {
+      font-size: 0.9375rem;
+      line-height: 1.35;
+    }
+  }
+</style>
