@@ -1,0 +1,43 @@
+[
+    {
+        "id": "art-downloader",
+        "order": 1,
+        "name": "art-downloader",
+        "description": "Downloads artist and album art for your music collection, from sources such as Fanart.tv, the Cover Art Archive and Deezer.",
+        "tags": [
+            "Node.js"
+        ],
+        "source": "https://github.com/lucienimmink/art-downloader"
+    },
+    {
+        "id": "titleformat",
+        "order": 2,
+        "name": "titleformat",
+        "description": "foobar2000 title formatting as a library: names music files with the same patterns.",
+        "tags": [
+            "TypeScript"
+        ],
+        "source": "https://github.com/lucienimmink/titleformat"
+    },
+    {
+        "id": "album-art-webcomponent",
+        "order": 3,
+        "name": "album-art-webcomponent",
+        "description": "A web component that finds and shows the art for an artist or album. You only give it the name.",
+        "tags": [
+            "Web component",
+            "TypeScript"
+        ],
+        "source": "https://github.com/lucienimmink/album-art-webcomponent"
+    },
+    {
+        "id": "musicdbcore",
+        "order": 4,
+        "name": "MusicDBCore",
+        "description": "Turns a scanned music collection into linked artists, albums, tracks and years, with fuzzy search.",
+        "tags": [
+            "TypeScript"
+        ],
+        "source": "https://github.com/lucienimmink/MusicDBCore"
+    }
+]

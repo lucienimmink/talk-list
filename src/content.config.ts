@@ -42,8 +42,20 @@ const projects = defineCollection({
 				light: image(),
 				dark: image(),
 				alt: z.string(),
-			}),
+			}).optional(),
 		}),
 });
 
-export const collections = { talks, sessions, projects };
+/* Smaller projects, listed briefly below the project cards. */
+const moreProjects = defineCollection({
+	loader: file("src/data/more-projects.json"),
+	schema: z.object({
+		order: z.number(),
+		name: z.string(),
+		description: z.string(),
+		tags: z.array(z.string()),
+		source: z.string().url(),
+	}),
+});
+
+export const collections = { talks, sessions, projects, moreProjects };

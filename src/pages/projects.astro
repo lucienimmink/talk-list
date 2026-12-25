@@ -1,10 +1,12 @@
 ---
 import { getCollection } from "astro:content";
 import Brand from "../components/Brand.astro";
+import Icon from "../components/Icon.astro";
 import Project from "../components/Project.astro";
 import Layout from "../layouts/Layout.astro";
 
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const moreProjects = (await getCollection("moreProjects")).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Layout
@@ -17,4 +19,55 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
   <ul class="card-list" role="list">
     {projects.map(({ data }) => <li><Project {...data} /></li>)}
   </ul>
+
+  <section class="more-projects">
+    <h2>More projects</h2>
+    <ul class="card" role="list">
+      {
+        moreProjects.map(({ data }) => (
+          <li>
+            <h3 class="heading">
+              <a href={data.source} target="_blank" rel="noopener noreferrer" title={`${data.name} source code on GitHub (opens in new tab)`}>
+                {data.name}<span class="visually-hidden"> on GitHub (opens in new tab)</span>
+              </a>
+            </h3>
+            <p>{data.description}</p>
+            <ul class="tags" role="list" aria-label="Built with">
+              {data.tags.map((tag) => <li class="pill">{tag}</li>)}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+    <a href="https://github.com/lucienimmink?tab=repositories" target="_blank" rel="noopener noreferrer" class="button pill-button">
+      <Icon name="utilities-terminal" /> All my projects on GitHub
+      <span class="visually-hidden">(opens in new tab)</span>
+    </a>
+  </section>
 </Layout>
+
+<style>
+  .more-projects {
+    margin-block-start: calc(var(--spacing) * 3);
+    > .card {
+      margin-block: var(--spacing) calc(var(--spacing) * 1.5);
+      > li {
+        padding: var(--spacing);
+        + li {
+          border-block-start: 1px solid var(--border-color);
+        }
+      }
+    }
+    h3 {
+      margin: 0;
+    }
+    p {
+      margin-block-end: 6px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+  }
+</style>

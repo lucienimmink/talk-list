@@ -61,5 +61,30 @@
             "dark": "../assets/projects/nightscout-companion-dark.png",
             "alt": "The Nightscout Companion dashboard with the current glucose, time in range and a 24-hour glucose chart"
         }
+    },
+    {
+        "id": "jsmusicdb-plugins",
+        "order": 5,
+        "name": "JSMusicDB plugins",
+        "icon": "applications-engineering",
+        "emoji": "🧩",
+        "description": "Plugins that add features to JSMusicDB. Watch your music with visualizers such as a spectrum analyser, VU meters and tape reels, follow the lyrics while a track plays, read artist biographies or look back at your listening history. Others find the albums missing from your collection or turn a pasted list into a playlist.\n\nThe owner of a node-mp3stream server uploads a plugin once, and everyone who signs in to that server can use it. The repository also has the tools to build, test and ship your own, with a starter plugin to copy from.",
+        "tags": ["JavaScript", "Plugins"],
+        "source": "https://github.com/lucienimmink/jsmusicdb-plugins",
+        "screenshot": {
+            "light": "../assets/projects/jsmusicdb-plugins-light.webp",
+            "dark": "../assets/projects/jsmusicdb-plugins-dark.webp",
+            "alt": "The spectrum analyser plugin on JSMusicDB's Now playing screen, with bars moving in front of the blurred album art"
+        }
+    },
+    {
+        "id": "scanner-py",
+        "order": 6,
+        "name": "scanner.py",
+        "icon": "utilities-terminal",
+        "emoji": "🔎",
+        "description": "The music scanner behind JSMusicDB, built to be as fast as possible. It reads the tags of your MP3, FLAC, M4A and Ogg Vorbis files and writes your whole collection to one JSON file, which node-mp3stream serves to JSMusicDB.\n\nAfter the first scan it only reads the folders that changed, and a scan you stop halfway picks up where it left off. Artists and albums without a MusicBrainz ID are looked up by name, in a local copy of the MusicBrainz data or through ListenBrainz, MusicBrainz and Last.fm. It runs from the command line.",
+        "tags": ["Python", "MusicBrainz", "CLI"],
+        "source": "https://github.com/lucienimmink/scanner.py"
     }
 ]

@@ -14,18 +14,19 @@ const { name, icon, emoji, description, tags, website, source, screenshot } = As
  */
 const widths = [480, 800, 1200];
 const sizes = "(width < 720px) calc(100vw - 48px), 850px";
-const [dark, light, fallback] = await Promise.all([
+const images = screenshot && await Promise.all([
   getImage({ src: screenshot.dark, widths, format: "avif" }),
   getImage({ src: screenshot.light, widths, format: "avif" }),
   getImage({ src: screenshot.light, widths, format: "webp" }),
 ]);
+const [dark, light, fallback] = images ?? [];
 ---
 
 <article class="card project">
   <header>
     <h2 class="title-4"><Icon name={icon} emoji={emoji} /> {name}</h2>
   </header>
-  <figure class="screenshot">
+  {screenshot && dark && light && fallback && <figure class="screenshot">
     <picture>
       <source data-scheme="dark" media="(prefers-color-scheme: dark)" type="image/avif" srcset={dark.srcSet.attribute} sizes={sizes} />
       <source type="image/avif" srcset={light.srcSet.attribute} sizes={sizes} />
@@ -40,7 +41,7 @@ const [dark, light, fallback] = await Promise.all([
         decoding="async"
       />
     </picture>
-  </figure>
+  </figure>}
   <Description text={description} />
   <footer>
     <ul class="tags" role="list" aria-label="Built with">
@@ -78,6 +79,10 @@ const [dark, light, fallback] = await Promise.all([
         border-radius: var(--radius-button);
         box-shadow: 0 0 0 1px var(--border-color);
       }
+    }
+    /* without a screenshot the description follows the header directly */
+    > header + .description {
+      padding-block-start: var(--spacing);
     }
     > footer {
       display: flex;
