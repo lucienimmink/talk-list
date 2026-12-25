@@ -29,7 +29,9 @@ const ogImage = new URL(`${base}og-image.jpg`, Astro.site);
     <title>{documentTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${base}favicon.ico`} sizes="32x32" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Lucien Immink" />
