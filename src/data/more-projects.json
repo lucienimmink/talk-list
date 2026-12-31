@@ -44,10 +44,10 @@
         "id": "skeleton-component-generator",
         "order": 5,
         "name": "skeleton-component-generator",
-        "description": "Generates the skeleton code of Lit web components from a Custom Elements Manifest, with templates you can replace with your own.",
+        "description": "Generates the skeleton code of web components from a Custom Elements Manifest, for Lit, Stencil or plain JavaScript, with templates you can replace with your own.",
         "tags": [
             "Node.js",
-            "Lit",
+            "Web components",
             "CLI"
         ],
         "source": "https://github.com/lucienimmink/skeleton-component-generator"
