@@ -39,5 +39,17 @@
             "TypeScript"
         ],
         "source": "https://github.com/lucienimmink/MusicDBCore"
+    },
+    {
+        "id": "skeleton-component-generator",
+        "order": 5,
+        "name": "skeleton-component-generator",
+        "description": "Generates the skeleton code of Lit web components from a Custom Elements Manifest, with templates you can replace with your own.",
+        "tags": [
+            "Node.js",
+            "Lit",
+            "CLI"
+        ],
+        "source": "https://github.com/lucienimmink/skeleton-component-generator"
     }
 ]
