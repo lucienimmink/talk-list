@@ -12,7 +12,7 @@
         "screenshot": {
             "light": "../assets/projects/jsmusicdb-light.webp",
             "dark": "../assets/projects/jsmusicdb-dark.webp",
-            "alt": "The JSMusicDB home screen with recently listened tracks, this week's top artist and album, recently added albums and the floating player"
+            "alt": "The JSMusicDB home screen with recently listened tracks, recently added albums and the floating player"
         }
     },
     {
