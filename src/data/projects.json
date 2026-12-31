@@ -38,7 +38,7 @@
         "emoji": "🎬",
         "description": "Play videos from your computer or the web in the browser. Drop a video or a whole folder into the window, or open a link or stream, and it plays, with a playlist, subtitles, playback speed and resume where you left off. Share a link to watch together with others, or let it make subtitles from what is said, on your own device.\n\nIt's an installable web app that shows what Project Fugu APIs can do: opening files from your operating system, media keys, picture-in-picture, fullscreen on another screen and picking the audio output. Formats the browser can't play itself, such as HEVC video and Dolby Digital audio, are decoded with WebCodecs and WebAssembly.",
         "tags": ["PWA", "Project Fugu", "WebCodecs"],
-        "website": "https://play-video-app.netlify.app/",
+        "website": "https://play-video-app.netlify.app/site/",
         "source": "https://github.com/lucienimmink/open-video",
         "screenshot": {
             "light": "../assets/projects/open-video-light.png",
