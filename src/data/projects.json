@@ -78,8 +78,24 @@
         }
     },
     {
-        "id": "scanner-py",
+        "id": "slide-me",
         "order": 6,
+        "name": "Slide me",
+        "icon": "x-office-presentation",
+        "emoji": "🗣️",
+        "description": "Presents slide decks written in Markdown, in the browser. I use it for the slides of my own talks. Point it at a Markdown file in a public GitHub repository and it opens as a presentation, with nothing to build or install.\n\nSlides can reveal their content step by step, walk through code line by line and run web components. Live HTML examples can be edited on the slide, and the result updates on the same slide. There's an overview of all slides, and printing the page gives you a PDF. It builds on new browser features such as the Navigation API, View Transitions and the HTML Sanitizer API, so it needs a current browser. Lit is its only runtime dependency.",
+        "tags": ["Lit", "TypeScript", "Markdown"],
+        "website": "https://www.arielext.org/slide-me/",
+        "source": "https://github.com/lucienimmink/slide-me",
+        "screenshot": {
+            "light": "../assets/projects/slide-me.png",
+            "dark": "../assets/projects/slide-me.png",
+            "alt": "The Slide me overview of a demo deck, with nine slides in black, yellow and white, among them slides with code, a web component and a table"
+        }
+    },
+    {
+        "id": "scanner-py",
+        "order": 7,
         "name": "scanner.py",
         "icon": "utilities-terminal",
         "emoji": "🔎",
